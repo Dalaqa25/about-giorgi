@@ -1,20 +1,31 @@
 {
-  "status": "in_progress",
-  "label": "4 parallel tickets · ModelGrow",
+  "status": "done",
+  "label": "ModelGrow · fresh git worktree",
   "lanes": [
-    { "name": "ticket A", "task": "dev server" },
-    { "name": "ticket B", "task": "dev server" },
-    { "name": "ticket C", "task": "e2e tests" },
-    { "name": "ticket D", "task": "migration" }
+    { "name": "npm test", "task": "run the tests" },
+    { "name": "config", "task": "app config in a new worktree" },
+    { "name": "app URLs", "task": "where the app thinks it runs" },
+    { "name": "OAuth", "task": "where a login lands" },
+    { "name": "context", "task": "project notes for agents" }
   ],
   "before": {
-    "caption": "Every worktree shared .env, port 3000 and one Supabase database. My own prompts told agents \"do not run a dev server\" just to survive.",
+    "caption": "Measured on 27.11 in 4 worktrees, the way Fredrin makes one per ticket. npm test pointed outside the repo and always failed. .env was missing. Every URL said port 3000, and the login redirects in my own config pointed at production.",
     "results": [
-      { "width": 100, "ok": true, "text": "ok" },
-      { "width": 38, "ok": false, "text": "EADDRINUSE" },
-      { "width": 22, "ok": false, "text": "port clash" },
-      { "width": 55, "ok": false, "text": "shared DB" }
+      { "width": 18, "ok": false, "text": "exit 1" },
+      { "width": 12, "ok": false, "text": "missing" },
+      { "width": 40, "ok": false, "text": "→ :3000" },
+      { "width": 30, "ok": false, "text": "→ prod" },
+      { "width": 8, "ok": false, "text": "none" }
     ]
   },
-  "after": null
+  "after": {
+    "caption": "3 Fredrin tickets, 3 PRs I reviewed and merged. One command gives a new worktree its .env, its own port and local login redirects. Still open: 13 places in the code fall back to port 3000. That ticket stopped when the run's credits ran out.",
+    "results": [
+      { "width": 100, "ok": true, "text": "77/77" },
+      { "width": 100, "ok": true, "text": "1 command" },
+      { "width": 100, "ok": true, "text": "→ :3102" },
+      { "width": 100, "ok": true, "text": "→ local" },
+      { "width": 100, "ok": true, "text": "AGENTS.md" }
+    ]
+  }
 }
