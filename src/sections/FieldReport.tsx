@@ -14,7 +14,7 @@ export default function FieldReport() {
       </div>
       <p className={styles.lede}>
         The job post says an FDE makes each customer&apos;s repo agent ready.
-        So I did it on my own production app, ModelGrow, before applying.
+        So I did it on a private copy of my own app, ModelGrow, before applying. Production was never touched.
       </p>
       <Reveal>
         <Lanes data={data} />

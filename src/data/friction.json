@@ -1,5 +1,17 @@
 [
   {
+    "time": "12:47",
+    "title": "Out of credits looked like a broken run",
+    "happened": "The card said Blocked, no PR, run never declared itself finished. The log said HTTP 402, spend exhausted.",
+    "fix": "Say \"out of credits\" on the card, with a link to billing."
+  },
+  {
+    "time": "11:14",
+    "title": "\"Pick a project folder first\", but where?",
+    "happened": "The toast told me to pick a folder. The picker is in the ticket Worker tab, and the browser just greys out Start building.",
+    "fix": "Put a Choose folder button in the toast, and say why the button is disabled."
+  },
+  {
     "time": "10:52",
     "title": "\"Plan & approve first\" did not wait for me",
     "happened": "I ticked it, the agent went straight to a PR.",
